@@ -4,6 +4,11 @@ icon: "/icons/claude-code.svg"
 description: "Connect Claude Code to ADSMCP with one command, or install the adsmcp plugin for the workflow commands, skills and agent."
 ---
 
+import VerifyAccess from "/snippets/verify-access.mdx"
+import ReturnToTask from "/snippets/return-to-task.mdx"
+
+[Connect an ad account](/connections) · [Verify an existing setup](#after-you-connect)
+
 ## Option 1: MCP server only
 
 ```bash
@@ -41,10 +46,8 @@ The installer is an alternative to the plugin: `node ./bin/adsmcp-agent.mjs inst
 
 ## After you connect
 
-1. Ask your first question, for example: *"Which campaigns spent money last week without a single conversion?"*
-2. If you have not connected an ad account yet, the reply contains a link to [Connections](https://adsmcp.si/dashboard/connections). Connect the platform there and ask again.
-3. Ask for a read, such as last week's performance, before asking for changes.
+<VerifyAccess />
 
-Every change the client proposes is staged as a pending action. Approve or reject it on the dashboard [Approvals](https://adsmcp.si/dashboard/approvals) page, or in the client's confirm dialog if it is an [allowed AI client](/approvals#approving-in-your-ai-client); the AI model itself cannot approve it. The client runs on your own AI model and plan, and each ADSMCP tool call counts against your [ADSMCP plan](/pricing).
+<ReturnToTask />
 
 {/* domain: adsmcp.si */}

@@ -4,64 +4,35 @@ icon: "https://unpkg.com/lucide-static@0.469.0/icons/layout-grid.svg"
 description: "Setup pages for Claude, ChatGPT, Codex, Cursor, VS Code, Gemini CLI, OpenClaw and other MCP clients."
 ---
 
-Every client uses `https://mcp.adsmcp.si/mcp` and your own AI model. Claude, ChatGPT, Cursor, VS Code and clients with a `localhost` sign-in callback (Claude Code, Codex, Gemini CLI) can use OAuth; all others use an API key (`sk_live_...`). ADSMCP is not listed in any app's directory or marketplace yet, so you add it yourself. Overview: [Add to your agent](/add-to-your-agent).
+import ClientMatrix from "/snippets/client-matrix.mdx"
 
-Changes your AI stages are approved by you, on the dashboard through the link in the reply. Some clients may later show a confirm dialog instead; none do yet. See [Approvals](/approvals#approving-in-your-ai-client).
+Choose the app where you want to review your ads. Your client supplies the AI model. ADSMCP connects it to the ad accounts you authorize in [Connections](https://adsmcp.si/dashboard/connections).
 
-Start with the [quickstart](/quickstart) if you have not connected an ad account yet.
+## Compare sign-in options
 
-<CardGroup cols={2}>
-  <Card title="Claude" icon="message-square" href="/ai-clients/claude">
-    Custom connector, OAuth.
-  </Card>
-  <Card title="Claude Code" icon="terminal" href="/ai-clients/claude-code">
-    `claude mcp add`, or the `adsmcp` plugin with five workflow commands.
-  </Card>
-  <Card title="Claude Cowork" icon="users" href="/ai-clients/claude-cowork">
-    Same connector as Claude.
-  </Card>
-  <Card title="ChatGPT" icon="message-square" href="/ai-clients/chatgpt">
-    Custom connector in developer mode, OAuth.
-  </Card>
-  <Card title="Codex CLI" icon="terminal" href="/ai-clients/codex">
-    OAuth or an API key; optional Agent Pack.
-  </Card>
-  <Card title="Codex desktop" icon="message-square" href="/ai-clients/codex-desktop">
-    Same configuration as the CLI.
-  </Card>
-  <Card title="Cursor" icon="terminal" href="/ai-clients/cursor">
-    `mcp.json`, OAuth or an API key header.
-  </Card>
-  <Card title="VS Code" icon="code" href="/ai-clients/vscode">
-    Remote MCP server, OAuth.
-  </Card>
-  <Card title="Gemini CLI" icon="terminal" href="/ai-clients/gemini-cli">
-    OAuth or an API key; ADSMCP extension from source.
-  </Card>
-  <Card title="OpenClaw" icon="bot" href="/ai-clients/openclaw">
-    API key header; `openclaw-adsmcp` package from source.
-  </Card>
-  <Card title="Windsurf" icon="terminal" href="/ai-clients/windsurf">
-    `mcp_config.json` with an API key header.
-  </Card>
-  <Card title="Perplexity" icon="book" href="/ai-clients/perplexity">
-    API key header, if the app allows custom headers.
-  </Card>
-  <Card title="Manus" icon="bot" href="/ai-clients/manus">
-    API key header, if the app allows custom headers.
-  </Card>
-  <Card title="Muse" icon="plug" href="/ai-clients/muse">
-    API key header, if the app allows custom headers.
-  </Card>
-  <Card title="Grok" icon="bot" href="/ai-clients/grok">
-    API key header, if the app allows custom headers.
-  </Card>
-  <Card title="Autonomous agents" icon="cpu" href="/ai-clients/autonomous">
-    Unattended runs: what they can and cannot do.
-  </Card>
-  <Card title="Other clients" icon="grid" href="/ai-clients/other">
-    Any MCP client, or the STDIO proxy.
-  </Card>
-</CardGroup>
+These clients can use OAuth. Open the setup guide for your app, then copy the server URL if prompted.
+
+```text
+https://mcp.adsmcp.si/mcp
+```
+
+<ClientMatrix />
+
+## API keys and other clients
+
+| Client | Setup |
+| --- | --- |
+| [Windsurf](/ai-clients/windsurf) and [OpenClaw](/ai-clients/openclaw) | Follow the client guide to configure an API key. |
+| [Perplexity](/ai-clients/perplexity), [Manus](/ai-clients/manus), [Muse](/ai-clients/muse) and [Grok](/ai-clients/grok) | Check whether your workspace supports a custom authorization header first. |
+| [Autonomous agents](/ai-clients/autonomous) | Review unattended execution limits and the human approval step. |
+| [Other clients](/ai-clients/other) | Check remote HTTP support or use the STDIO proxy. |
+
+Keep keys in client settings or environment variables. Never paste them into a conversation. See [authentication](/authentication) and [MCP setup](/mcp-setup).
+
+## Test your choice
+
+[Verify the account ID](/quickstart#verify-access) and reproduce one report before giving the client more tasks. For a team, [compare two clients with the same prompt](https://adsmcp.si/blog/choosing-an-ai-client#prompt) and [set up a project](/set-up-a-project).
+
+See [Add to your agent](/add-to-your-agent) for installation options and [Approvals](/approvals) for changes.
 
 {/* domain: adsmcp.si */}

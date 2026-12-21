@@ -29,9 +29,8 @@
     "library": "fontawesome"
   },
   "background": {
-    "decoration": "gradient",
     "color": {
-      "light": "#F6F8FC",
+      "light": "#FFFFFF",
       "dark": "#0B1020"
     }
   },
@@ -57,6 +56,10 @@
       {
         "label": "Product",
         "href": "https://adsmcp.si"
+      },
+      {
+        "label": "Blog",
+        "href": "https://adsmcp.si/blog"
       }
     ],
     "primary": {
@@ -86,28 +89,11 @@
             "pages": [
               "index",
               "quickstart",
+              "connections",
+              "mcp-setup",
               "add-to-your-agent",
               "how-it-works",
-              "capabilities",
-              "pricing"
-            ]
-          },
-          {
-            "group": "Plans and teams",
-            "icon": "https://unpkg.com/lucide-static@0.469.0/icons/users.svg",
-            "pages": [
-              "teams",
-              "knowledge-base/referrals"
-            ]
-          },
-          {
-            "group": "Safety and approvals",
-            "icon": "shield",
-            "pages": [
-              "safety",
-              "approvals",
-              "security",
-              "authentication"
+              "capabilities"
             ]
           },
           {
@@ -132,20 +118,6 @@
               "ai-clients/grok",
               "ai-clients/autonomous",
               "ai-clients/other"
-            ]
-          },
-          {
-            "group": "Set up",
-            "icon": "https://unpkg.com/lucide-static@0.469.0/icons/settings.svg",
-            "pages": [
-              "connections",
-              "accounts",
-              "choose-a-platform",
-              "set-up-a-project",
-              "context",
-              "business-context",
-              "settings",
-              "knowledge-base/google-passkey"
             ]
           },
           {
@@ -200,6 +172,29 @@
             ]
           },
           {
+            "group": "Accounts and settings",
+            "icon": "https://unpkg.com/lucide-static@0.469.0/icons/settings.svg",
+            "pages": [
+              "accounts",
+              "choose-a-platform",
+              "set-up-a-project",
+              "context",
+              "business-context",
+              "settings",
+              "knowledge-base/google-passkey"
+            ]
+          },
+          {
+            "group": "Safety and approvals",
+            "icon": "shield",
+            "pages": [
+              "safety",
+              "approvals",
+              "security",
+              "authentication"
+            ]
+          },
+          {
             "group": "Marketing stack",
             "icon": "https://unpkg.com/lucide-static@0.469.0/icons/plug.svg",
             "pages": [
@@ -215,13 +210,22 @@
             "icon": "code",
             "pages": [
               "mcp",
-              "mcp-setup",
               "mcp-protocol",
               "rest-api",
               "tools",
               "docs-mcp",
               "google-ads-mcp",
               "knowledge-base/mcp-server-comparison"
+            ]
+          },
+          {
+            "group": "Plans and teams",
+            "icon": "https://unpkg.com/lucide-static@0.469.0/icons/users.svg",
+            "pages": [
+              "pricing",
+              "knowledge-base/tool-call-usage",
+              "teams",
+              "knowledge-base/referrals"
             ]
           }
         ]
@@ -292,6 +296,8 @@
             "pages": [
               "faq",
               "troubleshooting",
+              "knowledge-base/report-discrepancies",
+              "knowledge-base/linkedin-lead-quality",
               "glossary",
               "knowledge-base/localization",
               "support",
@@ -1600,5 +1606,8 @@
       "source": "/api-reference/linkedin-ads/resume-linkedin-campaign",
       "destination": "/api-reference/linkedin-ads/enable-linkedin-campaign"
     }
-  ]
+  ],
+  "search": {
+    "prompt": "Search docs"
+  }
 }

@@ -1,0 +1,31 @@
+export const TopicFinder = () => {
+  const pages = useMemo(() => JSON.parse(/* DIRECTORY */), []);
+  // Generated from docs.json by scripts/generate-directory.mjs. Edit scripts/topic-finder.template.
+  const [query, setQuery] = useState("");
+  const terms = query.trim().toLowerCase().split(/\s+/);
+  const active = !!query.trim();
+  const matches = active ? pages.filter(row => {
+    const text = row.join(" ").toLowerCase().replace(/[-_]/g, " ") + " " + row.join(" ").toLowerCase();
+    return terms.every(term => text.includes(term));
+  }).sort((a, b) => {
+    const score = row => terms.filter(term => row[1].toLowerCase().includes(term)).length;
+    return score(b) - score(a);
+  }) : [];
+
+  return (
+    <div className="not-prose" style={{marginBottom: 16}}>
+      <input type="search" spellCheck={false} aria-label="Find a documentation page"
+        style={{border: "1px solid #8797ad", borderRadius: 9, width: "100%", padding: "11px 15px", background: "transparent", color: "inherit", fontSize: 16}}
+        placeholder="Search docs, guides and blog posts" value={query}
+        onChange={event => setQuery(event.target.value)} />
+      {active && <div style={{padding: "12px 0", fontSize: 15}}>
+        <div role="status">{!matches.length ? "No pages found. Try a shorter phrase." : matches.length === 1 ? "1 result" : matches.length + " results"}</div>
+        <div key={query} style={{maxHeight: 300, overflowY: "auto"}}>
+          {matches.map(([path, title, , type]) => <a key={path} href={path} style={{display: "block", padding: "9px 4px", borderBottom: "1px solid #8797ad44", overflowWrap: "anywhere"}}>
+            <strong>{title}</strong> <small style={{opacity: 0.8}}>{type ? type + " · adsmcp.si ↗" : path}</small>
+          </a>)}
+        </div>
+      </div>}
+    </div>
+  );
+};

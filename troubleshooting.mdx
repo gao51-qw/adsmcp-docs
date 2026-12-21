@@ -6,6 +6,10 @@ description: "What to check when a client cannot log in, a platform is missing, 
 
 Match the error you see. Do not resend a change until the cause is fixed; every change is staged again and needs a new approval on the dashboard.
 
+## The request succeeded but the numbers look wrong
+
+[Check a report discrepancy](/knowledge-base/report-discrepancies) if spend, conversions or costs differ between an export and the platform. Keep the original filters and export timestamp so you can reproduce the difference.
+
 ## The client returns 401 or `invalid_token`
 
 The API key is missing, revoked, or mistyped, or the OAuth session expired. Create a new key on [API Tokens](https://adsmcp.si/dashboard/api-tokens) (`sk_live_...`), or sign in again with OAuth. See [Authentication](/authentication).

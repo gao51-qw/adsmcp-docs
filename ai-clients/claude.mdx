@@ -4,23 +4,31 @@ icon: "/icons/claude.svg"
 description: "Add ADSMCP to Claude (claude.ai, Claude Desktop, mobile) as a custom connector and sign in with OAuth."
 ---
 
-ADSMCP is not in Claude's connector directory. Add it as a custom connector:
+import VerifyAccess from "/snippets/verify-access.mdx"
+import ReturnToTask from "/snippets/return-to-task.mdx"
+
+[Open Claude](https://claude.ai/) · [Connect an ad account](/connections) · [Verify an existing setup](#after-you-connect)
+
+Check that your plan and workspace allow custom connectors. Add ADSMCP with OAuth.
 
 1. In Claude, open **Settings → Connectors** and choose **Add custom connector**.
-2. Name it `ADSMCP` and enter the URL `https://mcp.adsmcp.si/mcp`.
+2. Name the connector `ADSMCP` and paste the server URL below.
+
+   ```text
+   https://mcp.adsmcp.si/mcp
+   ```
+
 3. Choose **Connect**. A browser window opens: sign in to ADSMCP and choose **Allow**.
 4. In a chat, enable the ADSMCP connector from the tools menu.
 
-No API key is needed: Claude uses OAuth. The connector is shared by claude.ai, Claude Desktop and the mobile apps on the same Claude account. Custom connectors depend on your Claude plan and, for organizations, on the owner allowing them.
+No API key is needed: Claude uses OAuth. The connector is shared by claude.ai, Claude Desktop and the mobile apps on the same Claude account.
 
 For slash commands and the performance-marketing agent, use [Claude Code](/ai-clients/claude-code) with the `adsmcp` plugin.
 
 ## After you connect
 
-1. Ask your first question, for example: *"Which campaigns spent money last week without a single conversion?"*
-2. If you have not connected an ad account yet, the reply contains a link to [Connections](https://adsmcp.si/dashboard/connections). Connect the platform there and ask again.
-3. Ask for a read, such as last week's performance, before asking for changes.
+<VerifyAccess />
 
-Every change the client proposes is staged as a pending action. Approve or reject it on the dashboard [Approvals](https://adsmcp.si/dashboard/approvals) page, or in the client's confirm dialog if it is an [allowed AI client](/approvals#approving-in-your-ai-client); the AI model itself cannot approve it. The client runs on your own AI model and plan, and each ADSMCP tool call counts against your [ADSMCP plan](/pricing).
+<ReturnToTask />
 
 {/* domain: adsmcp.si */}

@@ -1,10 +1,16 @@
 ---
 title: "Pricing"
 icon: "credit-card"
-description: "Free: 30 tool calls a month, no card. ADSMCP Pro: $9.90 a month or $100 a year after a 7-day trial. Limits, cancelling, refunds, add-ons."
+description: "Free: 30 tool calls a month, no card. ADSMCP Pro: USD 9.90 a month or USD 100 a year after a 7-day trial. Limits, cancelling, refunds, add-ons."
 ---
 
 Your subscription and today's usage are on [Usage & Billing](https://adsmcp.si/dashboard/billing). `get_usage_status` returns the same numbers from any AI client and is not counted as a call.
+
+## Estimate your usage
+
+[Open the usage calculator](https://adsmcp.si/guides/usage-calculator#calculator) to compare a recurring task with standard Free and paid Pro limits. The calculator works from your inputs. It cannot see your subscription or remaining allowance.
+
+[Measure one run](/knowledge-base/tool-call-usage) before estimating a month. Your AI provider and ad platforms bill separately.
 
 ## Free and Pro
 
@@ -12,7 +18,9 @@ Every account starts on **Free**: no card, no trial to start. Upgrade to **ADSMC
 
 | | Monthly | Yearly |
 | --- | --- | --- |
-| **ADSMCP Pro** | $9.90 a month | $100 a year (save $19) |
+| **ADSMCP Pro** | USD 9.90 a month | USD 100 a year |
+
+Twelve monthly payments total USD 118.80. Annual billing saves USD 18.80 at standard prices, before taxes.
 
 Every tool on every platform is included, on Free and on Pro. Tool calls are not billed one by one and there are no tiers, overage charges or call pools. The yearly price is the same plan billed once a year.
 
@@ -32,7 +40,7 @@ When the 30 are used, the call is refused with `free_limit_reached` (see [Over a
 ## Free trial
 
 - A first subscription starts with a **7-day free trial**, monthly or yearly. Someone who signed up through a [referral link](/knowledge-base/referrals) gets **14 days**.
-- The Pro trial is optional and needs a card. Nothing is charged during the trial; when it ends, the card is charged automatically for the plan you chose ($9.90 or $100).
+- The Pro trial is optional and needs a card. Nothing is charged during the trial; when it ends, the card is charged automatically for the plan you chose (USD 9.90 or USD 100).
 - Cancel before the trial ends and you are never charged.
 - One trial per account. An account that had a subscription before (a trial included) pays from the first day.
 - During the trial the daily limit is 100 calls (below).
@@ -70,7 +78,7 @@ Larger teams (more seats, higher limits) are set up on a call: [book a demo](htt
 
 ## What a tool call is
 
-Every MCP `tools/call` and every `POST /api/v1/tools/{name}/execute` counts as one call toward your limit (the 30 a month on Free, the fair-use limits on Pro), read or change, on every platform. Staging a change is a call. These do not count:
+A counted MCP or REST tool invocation uses one call. A single conversation can include several invocations. Staging a change counts. The following are exempt.
 
 - Approving or rejecting on the dashboard.
 - `tools/list`, `search_tools`, `get_tool_schema`, a router's `list_tools`, `get_usage_status` and `get_connections_status`.
@@ -94,7 +102,7 @@ The call is refused with `quota_exceeded` and a `detail`:
 | `monthly_limit_reached` | The month's fair-use limit is reached. Calls continue on the 1st (UTC). |
 | `team_seat_inactive` | Your team seat is inactive. See [Teams](/teams). |
 
-The `free_limit_reached` message reads: "Your 30 free tool calls for this month are used. They reset on &lt;date&gt; (UTC). Upgrade to ADSMCP Pro ($9.90/month or $100/year) at &lt;url&gt; for up to 1,000 calls a day. You can start ADSMCP Pro with a 7-day free trial (up to 100 calls a day); your card is charged ($9.90/month or $100/year) only after the trial ends, unless you cancel before then. Do not retry before the reset."
+The `free_limit_reached` message reads: "Your 30 free tool calls for this month are used. They reset on &lt;date&gt; (UTC). Upgrade to ADSMCP Pro (&#36;9.90/month or &#36;100/year) at &lt;url&gt; for up to 1,000 calls a day. You can start ADSMCP Pro with a 7-day free trial (up to 100 calls a day); your card is charged (&#36;9.90/month or &#36;100/year) only after the trial ends, unless you cancel before then. Do not retry before the reset."
 
 The trial sentence names your own trial: 14 days if you were invited, and it is left out if you had a subscription before (no second trial). `get_usage_status` shows the same offer once the 30 calls are used. A team member is not offered a trial; the team owner subscribes.
 

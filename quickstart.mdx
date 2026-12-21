@@ -1,62 +1,74 @@
 ---
 title: "Quickstart"
 icon: "rocket"
-description: "Three steps: sign up free, add ADSMCP to your AI client, and ask your first question about your ads."
+description: "Connect an ad account to your AI client and check last week's spend without changing a campaign."
+keywords: ["first report", "connect", "setup", "OAuth", "MCP URL", "get_connections_status", "no accounts"]
 ---
 
-The dashboard home shows these three steps and ticks them off as you go: signed up, AI connected, first question.
+import ClientMatrix from "/snippets/client-matrix.mdx"
+import VerifyAccess from "/snippets/verify-access.mdx"
+
+You need access to one ad account and an AI client that supports MCP. If both are connected, [verify access](#verify-access) first.
 
 ## 1. Sign up free
 
-Create an account at [adsmcp.si](https://adsmcp.si). No card is needed: Free includes 30 tool calls a month. The 7-day Pro trial on Usage & Billing is optional (it needs a card; nothing is charged if you cancel during the trial). See [Pricing](/pricing). New accounts land on the dashboard home.
+[Open ADSMCP](https://adsmcp.si) and sign in or create an account. Open [Connections](https://adsmcp.si/dashboard/connections), choose your platform and follow its authorization steps. Confirm the intended ad account is listed and active.
+
+The [platform connection](/connections) gives ADSMCP access to your ads. The next step lets your AI client talk to ADSMCP.
 
 ## 2. Add ADSMCP to your AI client
 
-Add the MCP server to your AI client and sign in:
+Copy the server URL into your client's MCP settings. Sign in to the same ADSMCP workspace when prompted.
 
 ```text
 https://mcp.adsmcp.si/mcp
 ```
 
-| Client | How |
-| --- | --- |
-| Claude (web, Desktop, Cowork) | Add a custom connector with the URL; sign in with OAuth. [Steps](/ai-clients/claude) |
-| ChatGPT | Add a custom connector (developer mode) with the URL; OAuth. [Steps](/ai-clients/chatgpt) |
-| Cursor | Add the URL and sign in with OAuth. [Steps](/ai-clients/cursor) |
-| VS Code | Add the URL and sign in with OAuth. [Steps](/ai-clients/vscode) |
-| Claude Code | `claude mcp add --transport http adsmcp https://mcp.adsmcp.si/mcp`, or install the `adsmcp` plugin. [Steps](/ai-clients/claude-code) |
-| Codex | Add the URL and sign in with OAuth. [Steps](/ai-clients/codex) |
-| Gemini CLI | Add the URL and sign in with OAuth. [Steps](/ai-clients/gemini-cli) |
-| Other clients | Add the URL with an `Authorization: Bearer sk_live_...` header from [API Tokens](https://adsmcp.si/dashboard/api-tokens). [All clients](/ai-clients) |
+<ClientMatrix />
 
-The dashboard marks "AI connected" once the client signs in with OAuth or makes any tool call.
+[Compare all clients](/ai-clients). For API keys or local clients, follow [MCP setup](/mcp-setup). Keep tokens in the client's credential settings and out of chat.
+
+## Verify access
+
+<VerifyAccess />
 
 ## 3. Ask your first question
 
-Ask your client:
+Use the name or ID you just verified in place of ACCOUNT_ID.
 
 ```text
-Which campaigns spent money last week without a single conversion?
+For ACCOUNT_ID, report spend and conversions by campaign for the last
+seven complete days. Include dates, time zone and currency. Flag missing
+data separately from zero conversions. Read only. Do not change any ads.
 ```
 
-If you have not connected an ad account yet, the AI's reply contains a link to [Connections](https://adsmcp.si/dashboard/connections). Connect the platform there (see [Connect ad accounts](/connections)) and ask again. The dashboard marks "first question" once an ad account is connected.
+Compare the total with your platform using the same dates and account. If they differ, check time zones, reporting delays and conversion definitions before drawing conclusions. If there are no rows, try a period when the account was running ads.
 
-More questions to try:
+## Check the response
 
-- Show me what my competitors are running on Meta.
-- Find 20 new Google keywords for my product.
-- Which search terms are wasting money?
-- Draft a new search campaign, paused.
-- Spend and ROAS across platforms this week.
+Here is an illustrative response for one campaign. Your client may use a different layout.
+
+| Field | Example | Verify against the platform |
+| --- | --- | --- |
+| Account | Demo Ads · act_123456 | Match the full ID to the active account. |
+| Period | June 1–7, 2026 · UTC | Confirm seven complete days in the account time zone. |
+| Campaign | Spring leads · USD 360 spent | Match currency, filters and campaign ID before comparing totals. |
+| Result | 20 leads · USD 18 per lead | Confirm the lead event and attribution window. Divide 360 by 20. |
+
+A successful connection check alone only confirms account access. For a successful report, look for dated rows from the chosen account. If the lead field is missing, leave the cost per lead unknown. If it is zero, the cost per lead is undefined.
+
+The dashboard marks **Ask your first question** complete after a supported report from your AI client returns advertising data from a connected account. A row with zero spend still counts. An empty report, a connection check, a scheduled run or a calculation using pasted numbers leaves the step open. If it stays open, ask for a cross-platform report using connected accounts over a period with activity, then refresh the dashboard.
+
+## Return to your task
+
+- **Meta Ads** — [compare creative performance](https://adsmcp.si/guides/meta-creative-fatigue#compare) or [check other explanations for rising costs](https://adsmcp.si/blog/meta-ads-diagnostics).
+- **Google Ads** — [reconcile search term spend](https://adsmcp.si/guides/google-ads-wasted-spend).
+- **Across platforms** — [build a weekly review](https://adsmcp.si/guides/weekly-performance-review) or [find a skill by task](/agent-skills#practice-by-task).
 
 ## Next
 
-These are optional settings, not steps:
-
-- On [Brand](https://adsmcp.si/dashboard/brand), set your KPI targets, brand info and your **Max Daily Budget** (the [spend cap](/safety#spend-cap)). Optionally fill in [Business context](/business-context).
-- **Approvals:** when you ask for a change ("pause campaign X", "raise the budget to 50"), the client gets back a pending action and a link to it. Open the link in the AI's reply, or go to [Approvals](https://adsmcp.si/dashboard/approvals), to approve or reject it. Nothing changes in your ad account before that. No AI client shows a confirm dialog yet; use the link or the dashboard. See [Approvals](/approvals).
-- [Workflows](/workflows): setup, performance review, ad copy, wasted spend, campaign creation.
-- [Safety model](/safety): what can and cannot happen without you.
-- [Troubleshooting](/troubleshooting) if a call fails.
+- [Run a performance review](/workflows) or [prepare a report](/reports).
+- [Set a daily spend cap](/safety#spend-cap) before requesting changes. Review pending changes in [Approvals](/approvals).
+- [Troubleshoot an error](/troubleshooting) or [contact support](/support).
 
 {/* domain: adsmcp.si */}

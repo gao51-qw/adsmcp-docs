@@ -4,6 +4,11 @@ icon: "/icons/codex.svg"
 description: "The Codex desktop app uses the same MCP configuration as the Codex CLI."
 ---
 
+import VerifyAccess from "/snippets/verify-access.mdx"
+import ReturnToTask from "/snippets/return-to-task.mdx"
+
+[Connect an ad account](/connections) · [Verify an existing setup](#after-you-connect)
+
 The Codex desktop app reads the same MCP server configuration as the CLI. Set it up once as described on [Codex CLI](/ai-clients/codex) (`codex mcp add` with OAuth, or `~/.codex/config.toml` with `ADSMCP_API_KEY`), then restart the app.
 
 There is no ADSMCP listing in any Codex or ChatGPT marketplace; nothing to search for.
@@ -12,10 +17,8 @@ The desktop app can run long tasks. They can read and propose, but every change 
 
 ## After you connect
 
-1. Ask your first question, for example: *"Which campaigns spent money last week without a single conversion?"*
-2. If you have not connected an ad account yet, the reply contains a link to [Connections](https://adsmcp.si/dashboard/connections). Connect the platform there and ask again.
-3. Ask for a read, such as last week's performance, before asking for changes.
+<VerifyAccess />
 
-Every change the client proposes is staged as a pending action. Approve or reject it on the dashboard [Approvals](https://adsmcp.si/dashboard/approvals) page, or in the client's confirm dialog if it is an [allowed AI client](/approvals#approving-in-your-ai-client); the AI model itself cannot approve it. The client runs on your own AI model and plan, and each ADSMCP tool call counts against your [ADSMCP plan](/pricing).
+<ReturnToTask />
 
 {/* domain: adsmcp.si */}

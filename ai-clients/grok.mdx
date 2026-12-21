@@ -4,6 +4,11 @@ icon: "/icons/grok.svg"
 description: "Connecting Grok to ADSMCP requires an API key header."
 ---
 
+import VerifyAccess from "/snippets/verify-access.mdx"
+import ReturnToTask from "/snippets/return-to-task.mdx"
+
+[Connect an ad account](/connections) · [Verify an existing setup](#after-you-connect)
+
 There is no ADSMCP listing for Grok. xAI does not publish an OAuth callback address for Grok's remote MCP connectors, so ADSMCP's OAuth sign-in does not work there.
 
 ADSMCP does not accept Grok's OAuth sign-in, so use an API key.
@@ -24,10 +29,8 @@ If Grok cannot send a custom header to a remote MCP server, it cannot connect to
 
 ## After you connect
 
-1. Ask your first question, for example: *"Which campaigns spent money last week without a single conversion?"*
-2. If you have not connected an ad account yet, the reply contains a link to [Connections](https://adsmcp.si/dashboard/connections). Connect the platform there and ask again.
-3. Ask for a read, such as last week's performance, before asking for changes.
+<VerifyAccess />
 
-Every change the client proposes is staged as a pending action. Approve or reject it on the dashboard [Approvals](https://adsmcp.si/dashboard/approvals) page, or in the client's confirm dialog if it is an [allowed AI client](/approvals#approving-in-your-ai-client); the AI model itself cannot approve it. The client runs on your own AI model and plan, and each ADSMCP tool call counts against your [ADSMCP plan](/pricing).
+<ReturnToTask />
 
 {/* domain: adsmcp.si */}

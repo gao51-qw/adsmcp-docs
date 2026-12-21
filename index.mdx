@@ -1,28 +1,61 @@
 ---
-title: "ADSMCP: ad data and safe changes for your AI agent"
+title: "ADSMCP documentation"
+sidebarTitle: "Overview"
 icon: "house"
-description: "ADSMCP is an MCP server that gives your own AI client data, analysis and approval-gated changes for Google, Meta, Amazon, TikTok, LinkedIn, ChatGPT Ads and Microsoft Ads."
+description: "Connect your AI client to your ad accounts, read campaign results and review changes before they run."
+keywords: ["getting started", "setup", "connect", "MCP server", "ads"]
 ---
 
-ADSMCP is an MCP (Model Context Protocol) server and dashboard for paid media. Connect your ad accounts once, then ask the AI client you already use — Claude, ChatGPT, Codex, Cursor, Gemini CLI and others — to read performance, find waste, check drafts and propose changes.
+import { TopicFinder } from "/snippets/topic-finder.jsx"
 
-- **Your model, our data.** ADSMCP supplies ad-account data, computed analysis and change proposals. The reasoning and writing happen in your own AI client with your own model; ADSMCP does not provide one.
-- **A person approves every change.** Creates, pauses, enables, budget and bid changes are staged as pending actions. Only a person approves them, on the dashboard [Approvals](https://adsmcp.si/dashboard/approvals) page or in the confirm dialog of an [allowed AI client](/approvals#approving-in-your-ai-client). New campaigns are created paused, budget changes and enables are checked against your spend cap, and deletes need an explicit `confirm_delete`.
+<TopicFinder />
+
+<Card horizontal title="Quickstart" icon="bolt" href="/quickstart">
+  Connect one account, verify access and run a read-only report.
+</Card>
+
+## Choose your AI client
+
+[Claude](/ai-clients/claude) · [ChatGPT](/ai-clients/chatgpt) · [Codex](/ai-clients/codex) · [Cursor](/ai-clients/cursor) · [Claude Code](/ai-clients/claude-code) · [All clients](/ai-clients)
+
+Your AI client provides the model. ADSMCP supplies account data and tools through the [MCP server](/mcp-setup). You can use the same account connections across clients.
+
+## Common tasks
 
 <CardGroup cols={2}>
-  <Card title="Quickstart" icon="rocket" href="/quickstart">
-    Sign up free, add ADSMCP to your AI client, and ask your first question.
+  <Card title="Connect an ad account" icon="link" href="/connections">
+    Authorize a platform and check which accounts are active.
   </Card>
-  <Card title="Safety model" icon="shield" href="/safety">
-    How approvals, paused creates, the spend cap and delete confirmation work.
+  <Card title="Analyze performance" icon="chart-line" href="/analysis">
+    Investigate spend and conversion trends before changing a campaign.
   </Card>
-  <Card title="AI clients" icon="bot" href="/ai-clients">
-    Setup for Claude, ChatGPT, Codex, Cursor, Gemini CLI and other MCP clients.
+  <Card title="Review a proposed change" icon="shield" href="/approvals">
+    Check the account, budget and launch state before approving a request.
   </Card>
-  <Card title="API reference" icon="code" href="/api-reference/introduction">
-    Every tool, generated from the ADSMCP code.
+  <Card title="Fix a connection" icon="wrench" href="/troubleshooting">
+    Resolve sign-in failures, missing accounts and tool errors.
   </Card>
 </CardGroup>
+
+## Plan a recurring task
+
+[Measure tool usage](/knowledge-base/tool-call-usage) and [compare monthly and annual costs](https://adsmcp.si/guides/usage-calculator#calculator) before you schedule a report.
+
+## Check report totals
+
+[Set up a project](/set-up-a-project#prepare-the-first-reporting-brief) and [build a reporting brief](https://adsmcp.si/guides/reporting-brief#prompt). If the platform and export disagree, [find the missing rows](/knowledge-base/report-discrepancies).
+
+## Try a two-week review
+
+[Compare a Meta ad across two weeks](https://adsmcp.si/guides/meta-creative-fatigue#compare) with editable example numbers. No account connection is required. For your own results, [verify access](/quickstart#verify-access) first.
+
+Browse [all guides](https://adsmcp.si/guides), [blog articles](https://adsmcp.si/blog) or [skills by task](/agent-skills#practice-by-task).
+
+## How it fits together
+
+Reads return data directly. For a change, inspect the pending action in [Approvals](https://adsmcp.si/dashboard/approvals). Check the target and the proposed values before you approve or reject it. New campaigns start paused. Review the [safety model](/safety) for spend limits and deletion rules.
+
+Browse the [tool catalog](/tools), [API reference](/api-reference/introduction) or [workflows](/workflows). For access and usage questions, see [pricing](/pricing), [teams](/teams) and [shared dashboards](/shared-dashboards).
 
 ## Platforms
 
@@ -37,14 +70,5 @@ ADSMCP is an MCP (Model Context Protocol) server and dashboard for paid media. C
 | [Microsoft Ads](/ad-platforms/microsoft-ads) | Accounts, campaigns, ad groups, ads, keywords, targeting and reports; paused Search creation and approval-gated changes. |
 | [Google Analytics 4](/marketing-stack/google-analytics), [Klaviyo](/marketing-stack/klaviyo), [HubSpot](/marketing-stack/hubspot) | Reporting reads; one Klaviyo campaign draft; HubSpot deals and revenue by ad platform. |
 | [Search Console](/marketing-stack/google-search-console), [Tag Manager](/marketing-stack/google-tag-manager) | Read-only: organic search performance, URL inspection, and what tags are live. |
-
-## How it fits together
-
-1. You connect ad accounts on the [dashboard](https://adsmcp.si/dashboard/connections).
-2. Your AI client connects to `https://mcp.adsmcp.si/mcp` (OAuth or an API key).
-3. The client calls ADSMCP tools. Reads return data right away. Changes come back as pending actions.
-4. You approve or reject each pending action on the dashboard. Approved changes run, and you can follow them on the Execution Queue.
-
-Free: 30 tool calls a month, no card. ADSMCP Pro: $9.90 a month or $100 a year, after an optional 7-day trial. See [Pricing](/pricing), [Teams](/teams) and [Shared dashboards](/shared-dashboards).
 
 {/* domain: adsmcp.si */}

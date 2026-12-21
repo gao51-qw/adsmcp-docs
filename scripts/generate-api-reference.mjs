@@ -28,6 +28,7 @@ const { isGatedWriteTool, isDeleteTool, requiresDeleteConfirmation } = await imp
 const { CLIENT_CONFIRM_EXCLUDED_TOOLS } = await import(src("client-confirm/eligibility.mjs"));
 const { ENABLE_TOOLS } = await import(src("enable-spend-cap.mjs"));
 const { BUDGET_FIELDS } = await import(src("spend-cap.mjs"));
+const { QUOTA_EXEMPT_TOOLS } = await import(src("tool-call-quota.mjs"));
 const { ROUTER_PREFIX } = await import(src("mcp/tool-surface.mjs"));
 
 const MCP_HOST = "https://mcp.adsmcp.si";
@@ -125,6 +126,9 @@ const createsPaused = (name) =>
 
 function safetyBlock(tool) {
   const { name, mode } = tool;
+  if (mode === "read" && QUOTA_EXEMPT_TOOLS.has(name)) {
+    return "<Info>\n**Read-only.** This status check does not consume your daily or monthly tool allowance. See [how calls are counted](/pricing#what-a-tool-call-is).\n</Info>";
+  }
   if (mode === "read") {
     return "<Info>\n**Read-only.** Runs right away and changes nothing in your ad accounts. It still needs a connected platform (check `get_connections_status`) and counts as one tool call.\n</Info>";
   }
@@ -233,6 +237,23 @@ function stubPage(oldPage, entry, oldTitle) {
   }
   lines.push("See the [API reference overview](/api-reference/introduction) for every tool ADSMCP has.", "");
   return lines.join("\n");
+}
+
+// Refresh the status pages without rewriting unrelated tools, redirects or the OpenAPI spec.
+if (process.argv.includes("--quota-pages-only")) {
+  for (const name of QUOTA_EXEMPT_TOOLS) {
+    const tool = toolByName.get(name);
+    if (!tool) throw new Error("Unknown quota-exempt tool " + name);
+    const page = path.join(docsRoot, pagePath(tool) + ".mdx");
+    const content = toolPage(tool);
+    if (process.argv.includes("--check")) {
+      if (fs.readFileSync(page, "utf8").replaceAll("\r\n", "\n") !== content) throw new Error("Outdated status page " + name);
+    } else {
+      fs.writeFileSync(page, content);
+    }
+    console.log(pagePath(tool));
+  }
+  process.exit(0);
 }
 
 // ---- write the spec -------------------------------------------------------------------------------------------

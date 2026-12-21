@@ -39,4 +39,17 @@ On the campaign report and on ad performance, `diagnostics` is a paging summary:
 
 Changing a live campaign name or budget is `update_tiktok_campaign` on [TikTok Ads](/ad-platforms/tiktok-ads). That update runs from an approved action.
 
+## Reconcile destination clicks and landing page views
+
+Use this check when clicks hold steady but fewer visits reach the site. Work with one advertiser, website destination and time zone. Use complete weeks and keep an ad ID on every row.
+
+1. Check the report scope and paging summary. If the read is truncated, narrow the date range and reconcile non-overlapping periods before comparing totals.
+2. Confirm [destination clicks](https://ads.tiktok.com/help/article/basic-data?lang=en) and [Landing Page Views](https://ads.tiktok.com/help/article/landing-page-view?lang=en) by name. The default metrics above do not establish both values. Supply an aggregate Ads Manager export if the fields are missing or ambiguous.
+3. For each ad with positive baseline clicks, multiply its earlier views per destination click by its current destination clicks. Sum the expected views. Keep new ads separate and compare only matched rows.
+4. Compare observed and expected views. Check the final URL, mobile redirects and offer for the largest unexplained gap. Leave campaigns unchanged.
+
+For example, if the old rates were 90% and 50% and the new click counts are 300 and 700, expect 270 + 350 = 620 views. A result of 550 leaves 70 views to investigate. Analytics sessions have a different counting rule.
+
+[Work through the two-week example](https://adsmcp.si/blog/tiktok-landing-page-views) or [copy the read-only audit prompt](https://adsmcp.si/guides/tiktok-click-audit#prompt).
+
 {/* domain: adsmcp.si */}

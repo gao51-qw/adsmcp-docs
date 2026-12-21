@@ -13,6 +13,19 @@ Connect Meta on [Connections](https://adsmcp.si/dashboard/connections) (OAuth). 
 - Pass the ad account id (`act_...`) as a string.
 - Budgets default to the account currency's **minor units** (`2500` = 25.00). Tools that accept `budget_unit: "major"` take normal units instead.
 
+## Check creative fatigue
+
+[Verify account access](/quickstart#verify-access). Then use this read-only request for one ad with lead tracking.
+
+```text
+For the selected Meta ad, compare the last two complete weeks in the
+account time zone. Separate placements. Show reach, frequency, link CTR,
+spend, currency and leads. Flag missing fields and delayed reporting.
+Do not stage or execute changes.
+```
+
+Match the ad, audience, placement and lead event across weeks. [Enter the numbers in the comparison table](https://adsmcp.si/guides/meta-creative-fatigue#compare). If frequency rises, link CTR falls and leads cost more, [check the audience and form before changing creative](https://adsmcp.si/blog/meta-ads-diagnostics).
+
 ## What you can do
 
 - **Report:** account, campaign and ad insights; creative, placement and demographic breakdowns; pixel event stats.

@@ -1,0 +1,47 @@
+---
+title: "Why report totals differ"
+sidebarTitle: "Report discrepancies"
+description: "Reconcile spend, conversion counts and cost per result when a platform and an export disagree."
+keywords: ["report mismatch", "reporting brief", "ad reports disagree", "missing rows", "attribution", "CPA", "time zone", "报表差异", "广告报表"]
+icon: "scale-balanced"
+---
+
+Keep both original reports. Start with one verified account and a complete day. Record the account time zone, currency, export timestamp and filters before changing the view.
+
+## Choose the symptom
+
+<AccordionGroup>
+  <Accordion title="An account is missing or the report is empty">
+    [Verify account access](/quickstart#verify-access) and compare the ID with [active accounts](/accounts). Pick a date with known delivery and remove restrictive filters. If the account is still absent, mark coverage incomplete. An empty result alone does not establish zero spend.
+  </Accordion>
+  <Accordion title="The export shows less spend than the platform">
+    Group both reports by campaign ID and day. Check pagination and whether the export excludes paused or archived campaigns with historical spend. Compare the first and last hour if hourly data is available. Keep an unexplained balance for any amount you cannot match.
+  </Accordion>
+  <Accordion title="The export shows more spend than the platform">
+    Check whether you included a totals row or joined one campaign to several matching team records. Compare row counts before and after the join. Keep separate currencies and avoid summing overlapping audience breakdowns.
+  </Accordion>
+  <Accordion title="Spend matches but conversions differ">
+    Confirm the same event and counting rule. A submitted form and a qualified lead measure different outcomes. Check the attribution window, reporting date basis and time of the last refresh. Recheck delayed events before drawing a conclusion.
+  </Accordion>
+  <Accordion title="Cost per result differs">
+    With comparable rows, divide total spend by total results. Do not average campaign-level costs. If there are zero results, cost per result is undefined. If the event count is missing, label the result unavailable. See the [weighted cost example](https://adsmcp.si/guides/weekly-performance-review#part-3).
+  </Accordion>
+</AccordionGroup>
+
+## Reconcile a sample difference
+
+In this fictional example, the platform shows USD 1,200 and the export shows USD 1,050 for the same account. Track the remaining difference after each check.
+
+| Evidence | Still unexplained |
+| --- | --- |
+| Original difference | USD 150 |
+| A paused campaign spent USD 120 before it stopped | USD 30 |
+| The final hour was missing and adds USD 30 on a fresh export | USD 0 |
+
+Confirm that the two adjustments cover different rows. Stop at USD 30 if you cannot verify the missing hour. [Read the worked example](https://adsmcp.si/blog/why-ad-reports-disagree) for the separate conversion checks.
+
+## Save the result
+
+Record the two original totals, confirmed differences, unresolved amount and the next check. [Build a reusable reporting brief](https://adsmcp.si/guides/reporting-brief#prompt) or [return to reports](/reports). If a discrepancy persists, send [support](/support) the time range, filters and redacted evidence. Omit customer records, access tokens and private links.
+
+{/* domain: adsmcp.si */}

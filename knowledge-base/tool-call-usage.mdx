@@ -1,0 +1,56 @@
+---
+title: "Measure tool calls and check your limits"
+sidebarTitle: "Tool usage"
+description: "Check the UTC counter before and after one task, estimate your recurring usage and investigate a quota refusal."
+keywords: ["usage calculator", "pricing", "free_limit_reached", "daily_limit_reached", "monthly_limit_reached", "get_usage_status", "tool calls", "用量计算器", "调用额度"]
+icon: "calculator"
+---
+
+Use [Usage & Billing](https://adsmcp.si/dashboard/billing) for the actual counters. The [usage calculator](https://adsmcp.si/guides/usage-calculator#calculator) estimates the calls a schedule would need. It does not query an account, subscribe you or run the task.
+
+## Measure one run
+
+1. Ask for your current quota with the prompt below. Record the UTC month and the number of calls already used.
+2. Run one ordinary read-only task. For example, request a campaign summary for the last complete week. Avoid concurrent work by other clients and team members during the test.
+3. Repeat the status check. Subtract the earlier monthly count from the new count. If a UTC month boundary or a subscription change interrupted the test, measure again.
+
+```text
+Call get_usage_status once. Read only.
+Show my plan and today's and this UTC
+month's used calls, limits and reset
+times when available. Stop there.
+```
+
+Both [get_usage_status](/api-reference/general/get-usage-status) and [get_connections_status](/api-reference/general/get-connections-status) are exempt. A single question can lead to several counted tool calls. Check [what counts](/pricing#what-a-tool-call-is) before comparing your transcript to the counter.
+
+## Work through an example
+
+In this fictional example the monthly counter moves from 8 to 14, so one review used 6 counted calls.
+
+| Schedule | Calls |
+| --- | --- |
+| Four reviews on separate days | 24 per month |
+| Five reviews on separate days | 30 per month |
+| Five reviews plus two investigations of three calls each | 36 per month |
+
+Add only future calls when projecting from an existing counter. If the total is already 14 and three reviews remain, the projection is 14 + 18 = 32 calls. Do not add the measured review twice.
+
+[Read the full example](https://adsmcp.si/blog/counting-tool-calls) or [try your own schedule](https://adsmcp.si/guides/usage-calculator#calculator). For a mixed schedule, add the monthly totals and separately check how many runs overlap on the busiest UTC day.
+
+## Find the limiting factor
+
+<AccordionGroup>
+  <Accordion title="I have monthly calls left but a request failed">
+    Check the daily limit and the UTC reset time. A trial has a lower daily limit than a paid subscription. An inactive ad account or team seat is a separate access issue. Check [Connections](https://adsmcp.si/dashboard/connections) or [team seats](/teams).
+  </Accordion>
+  <Accordion title="My counter changed while I was away">
+    Check background jobs in other AI clients sharing the allowance. A [scheduled brief](/scheduled-cadence) itself is exempt, but follow-up analysis can use calls. Team members share the owner's quota. Compare a quiet interval before attributing calls to a specific task.
+  </Accordion>
+  <Accordion title="I reached a limit">
+    Read the refusal detail and reset time. Repeated retries cannot increase the allowance. See [quota errors](/pricing#over-a-limit) for the exact codes. If you have custom terms, check with the subscription owner.
+  </Accordion>
+</AccordionGroup>
+
+Compare [standard subscription prices](/pricing#free-and-pro) separately from model fees and ad spend. Hitting a usage limit does not incur an overage charge.
+
+{/* domain: adsmcp.si */}

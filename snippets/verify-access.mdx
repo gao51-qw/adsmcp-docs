@@ -1,0 +1,22 @@
+Start a new conversation with ADSMCP enabled. Ask for account access before requesting a performance report.
+
+```text
+Use ADSMCP in read-only mode.
+List connected ad platforms and
+each account's name, ID and status.
+Ask me to choose if several match.
+Make no changes.
+```
+
+**Example response** with fictional IDs
+
+- **Google Ads** · North · 1042 · Active
+- **Meta Ads** · North · 3085 · Active
+
+Match the platform and ID to [Connections](https://adsmcp.si/dashboard/connections). In this example, “North” alone is ambiguous. For the Meta task, choose 3085. Use your own ID in a live conversation.
+
+<Accordion title="No tools, sign-in error or missing account?">
+  - **No tools** — enable the connector for this conversation and check the [client setup](/ai-clients).
+  - **Sign-in error** — check the workspace and [authentication method](/authentication). Keep API keys out of chat.
+  - **Empty list or wrong ID** — check [active accounts](/accounts), platform permissions and workspace membership. Repeat the read before requesting a report.
+</Accordion>

@@ -209,7 +209,7 @@
             "group": "MCP and API",
             "icon": "code",
             "pages": [
-              "mcp",
+              "mcp-server",
               "mcp-protocol",
               "rest-api",
               "tools",

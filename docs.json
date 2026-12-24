@@ -3,9 +3,9 @@
   "theme": "maple",
   "name": "ADSMCP",
   "colors": {
-    "primary": "#1B4DFF",
-    "light": "#7AA2FF",
-    "dark": "#1236C8"
+    "primary": "#1659E9",
+    "light": "#709DFF",
+    "dark": "#1659E9"
   },
   "logo": {
     "light": "/logo/light.svg",
@@ -17,12 +17,12 @@
     "default": "system"
   },
   "fonts": {
-    "family": "Plus Jakarta Sans",
+    "family": "Geist",
     "heading": {
-      "family": "Plus Jakarta Sans"
+      "family": "Geist"
     },
     "body": {
-      "family": "Source Sans 3"
+      "family": "Geist"
     }
   },
   "icons": {
@@ -31,7 +31,7 @@
   "background": {
     "color": {
       "light": "#FFFFFF",
-      "dark": "#0B1020"
+      "dark": "#090B11"
     }
   },
   "footer": {

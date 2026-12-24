@@ -1,0 +1,90 @@
+/* Keep these roles aligned with design-system/adsmcp/MASTER.md in the product repository. */
+:root {
+  --adsmcp-action: #1659e9;
+  --adsmcp-line: #e1e6ef;
+  --adsmcp-panel: #fff;
+  --adsmcp-panel-radius: 12px;
+  --adsmcp-control-radius: 8px;
+}
+:root.dark {
+  --adsmcp-action: #709dff;
+  --adsmcp-line: #29303d;
+  --adsmcp-panel: #121721;
+}
+
+[data-layout-item="page-header"] #page-title {
+  font-size: 1.625rem;
+  font-weight: 650;
+  line-height: 1.38;
+  letter-spacing: -0.035em;
+}
+[data-layout-item="content"] h2 {
+  font-size: 1.125rem;
+  line-height: 1.5;
+}
+[data-layout-item="content"] h3 {
+  font-size: 1rem;
+  line-height: 1.5;
+}
+[data-layout-item="content"] :where(.card, [data-component-item="card"]) {
+  background-color: var(--adsmcp-panel);
+  border: 1px solid var(--adsmcp-line);
+  border-radius: var(--adsmcp-panel-radius);
+  box-shadow: none;
+}
+[data-layout-item="content"] :is(a.card, .card:has(a)):hover {
+  border-color: var(--adsmcp-action);
+}
+[data-layout-item="content"] :where(th, td) {
+  font-variant-numeric: tabular-nums;
+}
+[data-layout-item="search-entry"],
+[data-layout-item="navbar-primary"] {
+  border-radius: var(--adsmcp-control-radius);
+}
+:is([data-layout-item="sidebar"], [data-layout-item="content"]) :is(a, button, input, summary):focus-visible {
+  outline: 2px solid var(--adsmcp-action);
+  outline-offset: 3px;
+}
+.adsmcp-finder {
+  margin-block: 16px;
+}
+.adsmcp-finder input[type="search"] {
+  box-sizing: border-box;
+  border: 1px solid var(--adsmcp-line);
+  border-radius: var(--adsmcp-control-radius);
+  width: 100%;
+  min-height: 44px;
+  padding: 11px 15px;
+  background: var(--adsmcp-panel);
+  color: inherit;
+  font-size: 1rem;
+}
+.adsmcp-finder .adsmcp-hit {
+  display: block;
+  padding: 11px 4px;
+  border-bottom: 1px solid var(--adsmcp-line);
+  overflow-wrap: anywhere;
+}
+.adsmcp-finder .adsmcp-hit:hover {
+  color: var(--adsmcp-action);
+}
+@media (max-width: 767px) {
+  [data-layout-item="page-header"] #page-title {
+    font-size: 1.3125rem;
+  }
+  [data-layout-item="content"] h2 {
+    font-size: 1rem;
+  }
+  .adsmcp-finder .adsmcp-hit,
+  [data-layout-item="search-entry"],
+  [data-layout-item="sidebar"] a {
+    min-height: 44px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-layout-item="content"] :is(a, .card, button, input) {
+    transition-duration: 0s;
+    animation-duration: 0s;
+  }
+}

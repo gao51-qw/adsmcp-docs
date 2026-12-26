@@ -2,6 +2,10 @@
   "$schema": "https://mintlify.com/docs.json",
   "theme": "maple",
   "name": "ADSMCP",
+  "banner": {
+    "content": "Hosted beta · Google Ads is read-only by invitation. Other public connections are coming soon. [Check access](/quickstart)",
+    "dismissible": false
+  },
   "colors": {
     "primary": "#1659E9",
     "light": "#709DFF",
@@ -17,7 +21,6 @@
     "default": "system"
   },
   "fonts": {
-    "family": "Geist",
     "heading": {
       "family": "Geist"
     },

@@ -1,19 +1,19 @@
-Start a new conversation with ADSMCP enabled. Ask for account access before requesting a performance report.
+Start a new conversation with ADSMCP enabled. Check your connection and current usage for free before requesting a live report.
 
 ```text
 Use ADSMCP in read-only mode.
-List connected ad platforms and
-each account's name, ID and status.
-Ask me to choose if several match.
+Call get_connections_status and get_usage_status.
+Show the available Google Ads customer and quota.
+If the customer is unclear, ask before a metered lookup.
 Make no changes.
 ```
 
 **Example response** with fictional IDs
 
 - **Google Ads** · North · 1042 · Active
-- **Meta Ads** · North · 3085 · Active
+- **Google Ads** · North · 3085 · Active
 
-Match the platform and ID to [Connections](https://adsmcp.si/dashboard/connections). In this example, “North” alone is ambiguous. For the Meta task, choose 3085. Use your own ID in a live conversation.
+Match the platform and ID to [Connections](https://adsmcp.si/dashboard/connections). In this example, “North” alone is ambiguous. Specify the intended customer by ID. A temporary read on an active customer does not change your default account.
 
 <Accordion title="No tools, sign-in error or missing account?">
   - **No tools** — enable the connector for this conversation and check the [client setup](/ai-clients).

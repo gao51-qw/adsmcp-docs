@@ -6,6 +6,10 @@ description: "ADSMCP's skills, the five workflow commands, the client packages f
 
 A tool performs one operation. A **skill** is a short instruction file that tells your AI client which ADSMCP tools to call, in which order, and when to stop for approval. Skills run on your own AI model; ADSMCP supplies the tools and data. You do not need skills to use ADSMCP: every tool works without them.
 
+The hosted beta allows reporting only. Write examples describe separately enabled deployments. A skill cannot grant approval or change the workspace's access level.
+
+Use `get_connections_status` and `get_usage_status` for free checks before a larger task. [Check which calls count](/pricing#what-a-tool-call-is).
+
 Every skill carries the same rules:
 
 1. Call `get_connections_status` before any platform tool.
